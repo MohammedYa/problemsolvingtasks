@@ -1,0 +1,118 @@
+# Oracle SQL – Aggregate Function: SUM(), ALL, DISTINCT, and NULL
+
+## 1. SUM() Function
+
+The `SUM()` function calculates the total sum of numeric values in a column.
+
+**Syntax:**
+```sql
+SELECT SUM(column_name)
+FROM table_name;
+```
+
+## 2. Difference Between SUM(), SUM(ALL), and SUM(DISTINCT)
+
+- `SUM(column)` – Calculates the sum of all values. This is equivalent to `SUM(ALL column)`.
+- `SUM(ALL column)` – Includes all values, including duplicates.
+- `SUM(DISTINCT column)` – Includes only unique values and ignores duplicates.
+
+**Example Data:**
+
+| SALARY |
+|---:|
+| NULL |
+| NULL |
+| 100 |
+| 100 |
+| 200 |
+| 200 |
+| 300 |
+
+**SQL Query:**
+```sql
+SELECT
+    SUM(SALARY),
+    SUM(ALL SALARY),
+    SUM(DISTINCT SALARY)
+FROM HR.EMPLOYEES_912_TEST_2;
+```
+
+**Results:**
+
+| Function | Calculation | Result |
+|---|---|---:|
+| SUM(SALARY) | 100+100+200+200+300 | 900 |
+| SUM(ALL SALARY) | 100+100+200+200+300 | 900 |
+| SUM(DISTINCT SALARY) | 100+200+300 | 600 |
+
+## 3. Applying SUM() to COMMISSION_PCT
+
+Values:
+```text
+NULL, NULL, 0.5, 0.5, 0.6, 0.6, 0.7
+```
+
+```sql
+SELECT
+    SUM(COMMISSION_PCT),
+    SUM(ALL COMMISSION_PCT),
+    SUM(DISTINCT COMMISSION_PCT)
+FROM HR.EMPLOYEES_912_TEST_2;
+```
+
+**Results:**
+
+| Function | Result |
+|---|---:|
+| SUM(COMMISSION_PCT) | 2.9 |
+| SUM(ALL COMMISSION_PCT) | 2.9 |
+| SUM(DISTINCT COMMISSION_PCT) | 1.8 |
+
+## 4. How SUM() Handles NULL
+
+- `SUM()` ignores NULL values.
+- NULL is not treated as zero.
+- If all values are NULL, `SUM()` returns NULL.
+
+Example:
+```sql
+SELECT SUM(SALARY)
+FROM HR.EMPLOYEES_912_TEST_2;
+```
+
+You can use `NVL()` to replace NULL with zero:
+
+```sql
+SELECT SUM(NVL(SALARY, 0))
+FROM HR.EMPLOYEES_912_TEST_2;
+```
+
+## 5. Difference Between DISTINCT in SELECT and SUM()
+
+**A. SELECT DISTINCT**
+
+```sql
+SELECT DISTINCT SALARY
+FROM HR.EMPLOYEES_912_TEST_2;
+```
+
+Returns unique salary values as separate rows:
+
+```text
+100
+200
+300
+```
+
+**B. SUM(DISTINCT)**
+
+```sql
+SELECT SUM(DISTINCT SALARY)
+FROM HR.EMPLOYEES_912_TEST_2;
+```
+
+Returns the sum of unique salary values in one result:
+
+```text
+600
+```

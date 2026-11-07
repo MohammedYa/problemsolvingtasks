@@ -1,0 +1,19 @@
+CREATE TABLE STUDENTS_test ( NAME VARCHAR2(50),MARKS NUMBER(5,2));
+INSERT ALL
+    INTO STUDENTS_test VALUES ('Ahmed', 95)
+    INTO STUDENTS_test VALUES ('Mohamed', 85)
+    INTO STUDENTS_test VALUES ('Ali', 75)
+    INTO STUDENTS_test VALUES ('Omar', 65)
+    INTO STUDENTS_test VALUES ('Yasser', 90)
+SELECT 1 FROM DUAL;
+
+SELECT
+    NAME,
+    MARKS,
+    CASE
+        WHEN MARKS >= 90 THEN 'A'
+        WHEN MARKS >= 80 THEN 'B'
+        WHEN MARKS >= 70 THEN 'C'
+        ELSE 'F'
+    END AS GRADE
+FROM STUDENTS_test;

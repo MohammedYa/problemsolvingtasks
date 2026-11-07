@@ -23,6 +23,8 @@ public class VehicleSystem {
     private String typeEnagine;
     private double cargoCapacity;
 
+    
+
     public void Start() {
         int chooseNum;
         // Keep displaying the menu until the user chooses Exit.
